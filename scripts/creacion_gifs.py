@@ -1,12 +1,14 @@
 import sys, numpy as np
 from PIL import Image, ImageOps
+# uso: python creacion_gifs.py imagen carpeta_salida [ancho alto cx cy [colores]]
+# (cx, cy) = punto donde nace la chispa, en coordenadas de la imagen escalada
 src, out = sys.argv[1], sys.argv[2]
-W, H = 900, 408                 # imagen completa; cada pieza 300x136
+W, H, cx, cy = (map(int, sys.argv[3:7]) if len(sys.argv) > 6 else (900, 408, 338, 183))
+COLORES = int(sys.argv[7]) if len(sys.argv) > 7 else 128   # menos colores = GIF más livianos
 TW, TH = W // 3, H // 3
 im = Image.open(src).convert('RGB').resize((W, H), Image.LANCZOS)
 color = np.asarray(im).astype(np.float32)
 sep = np.asarray(ImageOps.colorize(ImageOps.grayscale(im), '#140d06', '#d9c7a0')).astype(np.float32) * 0.85
-cx, cy = 338, 183               # el espacio entre las dos manos
 yy, xx = np.mgrid[0:H, 0:W]
 dist = np.hypot(xx - cx, (yy - cy) * 1.15)
 maxd = dist.max() + 80
@@ -35,10 +37,11 @@ for i in range(1, 13):                   # vuelve lentamente a sepia
     frames.append(frame(maxd + 100, 0, f)); durs.append(80)
 durs[-1] = 1200
 
+# una sola paleta por cuadro completo: así no se notan los cortes entre piezas
+pal = [Image.fromarray(f).quantize(colors=COLORES, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
 names = [['01','02','03'],['04','05','06'],['07','08','09']]
 for r in range(3):
     for c in range(3):
-        tiles = [Image.fromarray(f[r*TH:(r+1)*TH, c*TW:(c+1)*TW]).quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
+        tiles = [f.crop((c*TW, r*TH, (c+1)*TW, (r+1)*TH)) for f in pal]
         p = f'{out}/pieza-{names[r][c]}.gif'
         tiles[0].save(p, save_all=True, append_images=tiles[1:], duration=durs, loop=0, optimize=True, disposal=1)
-Image.fromarray(frames[-14]).save(f'{out}/../creacion-preview.png')
