@@ -65,3 +65,12 @@
 <img src="assets/stats.svg" width="100%" alt="Mis contribuciones de los últimos 12 meses analizadas: total, rachas, día más activo, mapa de calor y lenguajes" />
 
 <div align="right"><sub>Se regenera cada día con <a href="scripts/generar.py"><code>scripts/generar.py</code></a> y GitHub Actions.</sub></div>
+
+<br/>
+
+<div align="center">
+<img src="assets/creacion/pieza-01.gif" width="33%" alt="La creación de Adán, pieza 1 de 9" /><img src="assets/creacion/pieza-02.gif" width="33%" alt="La creación de Adán, pieza 2 de 9" /><img src="assets/creacion/pieza-03.gif" width="33%" alt="La creación de Adán, pieza 3 de 9" /><br/>
+<img src="assets/creacion/pieza-04.gif" width="33%" alt="La creación de Adán, pieza 4 de 9" /><img src="assets/creacion/pieza-05.gif" width="33%" alt="La creación de Adán, pieza 5 de 9: las manos de Dios y Adán" /><img src="assets/creacion/pieza-06.gif" width="33%" alt="La creación de Adán, pieza 6 de 9" /><br/>
+<img src="assets/creacion/pieza-07.gif" width="33%" alt="La creación de Adán, pieza 7 de 9" /><img src="assets/creacion/pieza-08.gif" width="33%" alt="La creación de Adán, pieza 8 de 9" /><img src="assets/creacion/pieza-09.gif" width="33%" alt="La creación de Adán, pieza 9 de 9" />
+<p><sub><i>La creación de Adán, Miguel Ángel (c. 1512), dividida en 9 GIF.</i></sub></p>
+</div>
